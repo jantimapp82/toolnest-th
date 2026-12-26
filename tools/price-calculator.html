@@ -1,1 +1,35 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>เครื่องคำนวณราคาขายฟรี | ToolNest TH</title><meta name="description" content="คำนวณราคาขายจากต้นทุน ค่าธรรมเนียม และกำไรเป้าหมาย"><meta name="robots" content="index,follow"><link rel="canonical" href="https://toolnest-th.pages.dev/tools/price-calculator.html"><link rel="stylesheet" href="../assets/style.css"></head><body><header><div class="wrap nav"><a class="logo" href="../index.html">ToolNest <span>TH</span></a><nav><a href="../index.html">หน้าแรก</a><a href="../tools/profit-calculator.html">คำนวณกำไร</a><a href="../tools/price-calculator.html">ตั้งราคา</a><a href="../tools/discount-calculator.html">ส่วนลด</a><a href="../guides/index.html">บทความ</a></nav></div></header><main class="wrap"><div class="crumb"><a href="../index.html">หน้าแรก</a> / ตั้งราคาขาย</div><section class="section"><h1>เครื่องคำนวณราคาขาย</h1><p class="lead">หาราคาขายที่ครอบคลุมต้นทุนและกำไรที่ต้องการ</p><div class="tool"><div class="panel"><div class="field"><label for="pCost">ต้นทุนสินค้า (บาท)</label><input id="pCost" data-calc type="number" min="0" value="200"></div><div class="field"><label for="pPack">ค่าแพ็ก (บาท)</label><input id="pPack" data-calc type="number" min="0" value="10"></div><div class="field"><label for="pShip">ค่าส่งที่ร้านออก (บาท)</label><input id="pShip" data-calc type="number" min="0" value="0"></div><div class="field"><label for="pAds">ค่าโฆษณาต่อออเดอร์ (บาท)</label><input id="pAds" data-calc type="number" min="0" value="20"></div><div class="field"><label for="pFee">ค่าธรรมเนียมรวม (%)</label><input id="pFee" data-calc type="number" min="0" value="8.5"></div><div class="field"><label for="pTarget">กำไรเป้าหมาย (% ของราคาขาย)</label><input id="pTarget" data-calc type="number" min="0" value="20"></div><div class="result">ราคาขายแนะนำ<strong id="suggestedPrice">฿0.00</strong><div class="grid"><div><span>กำไรตามเป้าหมาย</span><b id="priceProfit">฿0.00</b></div><div><span>ฐานต้นทุน</span><b>ตามข้อมูลที่กรอก</b></div></div></div><p id="priceWarning" class="note"></p></div><aside class="panel"><h2>สูตรคำนวณ</h2><p>ราคาขาย = ต้นทุนรวม ÷ (1 − ค่าธรรมเนียม% − กำไรเป้าหมาย%)</p><p class="note">ค่าธรรมเนียมรวมกับกำไรเป้าหมายต้องต่ำกว่า 100% และควรตรวจสอบอัตราจริงจากแพลตฟอร์ม</p></aside></div></section><section class="section prose"><h2>ทำไมต้องคิดค่าธรรมเนียมก่อนตั้งราคา?</h2><p>การคิดเฉพาะต้นทุนสินค้าอาจทำให้กำไรจริงต่ำกว่าที่คาด เพราะยังมีค่าบรรจุภัณฑ์ ค่าส่ง ค่าโฆษณา และค่าธรรมเนียมการขาย</p></section></main><footer><div class="wrap">ToolNest TH · Free Tools for Everyday Work &amp; Business<br><a href="../about.html">เกี่ยวกับเรา</a> · <a href="../contact.html">ติดต่อ</a> · <a href="../privacy-policy.html">ความเป็นส่วนตัว</a></div></footer><script src="../assets/app.js" defer></script></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>เครื่องคำนวณราคาขายฟรี | ToolNest TH</title>
+  <meta name="description" content="คำนวณราคาขายจากต้นทุน ค่าธรรมเนียม และกำไรเป้าหมาย">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://toolnest-th.jantimapp82.workers.dev/tools/price-calculator.html">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="../index.html">ToolNest <span>TH</span></a>
+      <nav>
+        <a href="../index.html">หน้าแรก</a>
+        <a href="../tools/profit-calculator.html">คำนวณกำไร</a>
+        <a href="../tools/price-calculator.html">ตั้งราคา</a>
+        <a href="../tools/discount-calculator.html">ส่วนลด</a>
+        <a href="../guides/index.html">บทความ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumb"><a href="../index.html">หน้าแรก</a> / ตั้งราคาขาย</div>
+    <section class="section">
+      <h1>เครื่องคำนวณราคาขาย</h1>
+      <p class="lead">หาราคาขายที่ครอบคลุมต้นทุนและกำไรที่ต้องการ</p>
+      <div class="tool">
+        <div class="panel">
+          <div class="field"><label for="pCost">ต้นทุนสินค้า (บาท)</label><input id="pCost" data-calc type="number" min="0" value="200"></div>
+          <div class="field"><label for="pPack">ค่าแพ็ก (บาท)</label><input id="pPack" data-calc type="number" min="0" value="10"></div>
+          <div class="field"><label for="pShip">ค่าส่ง
