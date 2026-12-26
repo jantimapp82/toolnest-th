@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://toolnest-th.pages.dev/sitemap.xml
+Sitemap: https://toolnest-th.jantimapp82.workers.dev/sitemap.xml
