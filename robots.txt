@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://toolnest-th.pages.dev/sitemap.xml
