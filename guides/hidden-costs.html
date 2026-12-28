@@ -1,15 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3 ต้นทุนแฝงที่คนขายของออนไลน์มักลืมคิด (วิธีเช็กกำไรสุทธิ) | GoodWeb</title>
-  <meta name="description" content="ขายของออนไลน์แล้วเหมือนได้กำไร แต่สิ้นเดือนเงินไม่พอ? เช็ก 3 ต้นทุนแฝงที่แม่ค้าออนไลน์ชอบลืมบวก พร้อมตัวอย่างการคำนวณจริงและเครื่องมือคำนวณกำไรฟรี" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3 ต้นทุนแฝงที่คนขายของออนไลน์มักลืมคิด (วิธีเช็กกำไรสุทธิ) | ToolNest TH</title>
+  <meta name="description" content="ขายของออนไลน์แล้วเหมือนได้กำไร แต่สิ้นเดือนเงินไม่พอ? เช็ก 3 ต้นทุนแฝงที่แม่ค้าออนไลน์ชอบลืมบวก พร้อมตัวอย่างการคำนวณจริงและลิงก์เครื่องมือฟรี">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://toolnest-th.jantimapp82.workers.dev/guides/hidden-costs.html">
   <style>
     :root {
-      --primary: #1d4ed8;       /* Royal Blue */
+      --primary: #1d4ed8;
       --primary-dark: #1e40af;
-      --accent: #0d9488;        /* Teal */
+      --accent: #0d9488;
       --accent-light: #ccfbf1;
       --bg: #f8fafc;
       --surface: #ffffff;
@@ -18,7 +20,11 @@
       --border: #e2e8f0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Roboto, sans-serif;
@@ -34,6 +40,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
@@ -49,6 +57,24 @@
       color: var(--accent);
       font-weight: 500;
       font-size: 0.9rem;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
     }
 
     .nav-btn {
@@ -105,6 +131,11 @@
     p {
       color: var(--text-muted);
       margin-bottom: 14px;
+    }
+
+    p a {
+      color: var(--primary);
+      font-weight: 600;
     }
 
     ul, ol {
@@ -206,10 +237,13 @@
 <body>
 
   <header>
-    <a href="https://toolnest-th.jantimapp82.workers.dev/" class="brand">
-      GoodWeb <span>— รวมเว็บเครื่องมือฟรี</span>
+    <a href="../index.html" class="brand">
+      ToolNest <span>TH — เครื่องมือคำนวณฟรี</span>
     </a>
-    <a href="https://toolnest-th.jantimapp82.workers.dev/" class="nav-btn">เปิด ToolNest TH</a>
+    <div class="nav-group">
+      <a href="../guides/index.html" class="nav-link">บทความทั้งหมด</a>
+      <a href="../tools/price-calculator.html" class="nav-btn">ตั้งราคาขาย</a>
+    </div>
   </header>
 
   <main>
@@ -220,7 +254,7 @@
       ปัญหาคลาสสิกของคนขายของออนไลน์คือ ยอดขายเข้าบัญชีทุกวัน ออเดอร์ก็มีเข้ามาเรื่อย ๆ แต่พอถึงสิ้นเดือนมานั่งรวมยอด กลับรู้สึกว่า <strong>"เงินเหลือไม่เท่ากับที่คิดไว้ตอนตั้งราคา"</strong>
     </p>
     <p>
-      สาเหตุส่วนใหญ่ไม่ได้มาจากการขายไม่ดี แต่เกิดจากการคิดกำไรแบบหยาบ ๆ คือเอาแค่ <strong>ราคาขาย ลบ ต้นทุนสินค้า</strong> แล้วลืมหัก <strong>"ต้นทุนแฝง"</strong> 3 อย่างนี้ครับ
+      สาเหตุส่วนใหญ่ไม่ได้มาจากการขายไม่ดี แต่เกิดจากการคิดกำไรแบบหยาบ ๆ คือเอาแค่ <strong>ราคาขาย ลบ ต้นทุนสินค้า</strong> แล้วลืมหัก <strong>"ต้นทุนแฝง"</strong> 3 อย่างนี้ครับ (หากอยากทบทวนภาพรวมสูตรก่อน สามารถอ่าน <a href="../guides/profit-basics.html">วิธีคิดกำไรจากการขายสินค้าให้รอบด้าน</a> ประกอบได้)
     </p>
 
     <h2>3 ต้นทุนแฝงที่ดึงกำไรออกไปแบบไม่รู้ตัว</h2>
@@ -241,9 +275,9 @@
     </p>
 
     <div class="cta-box">
-      <h3>ไม่อยากกดเครื่องคิดเลขเองให้สับสน?</h3>
-      <p>ลองกรอกต้นทุนจริงทั้งหมดในเครื่องคำนวณกำไรของ ToolNest TH ใช้ฟรีบนมือถือ รู้ผลใน 10 วินาที</p>
-      <a href="https://toolnest-th.jantimapp82.workers.dev/" class="cta-btn">คำนวณกำไรสุทธิฟรี →</a>
+      <h3>อยากเคาะราคาขายที่บวกต้นทุนแฝงครบแล้วหรือยัง?</h3>
+      <p>กรอกต้นทุนจริงและกำไรที่ต้องการในเครื่องคำนวณราคาขายของ ToolNest TH ใช้ฟรีบนมือถือ</p>
+      <a href="../tools/price-calculator.html" class="cta-btn">ไปที่เครื่องคำนวณราคาขาย →</a>
     </div>
 
     <h2>ตัวอย่างการคำนวณสมมติ (เห็นภาพชัดใน 1 ตาราง)</h2>
@@ -281,18 +315,20 @@
     <ul>
       <li>จดต้นทุนแฝงทุกอย่างเป็นตัวเลขเฉลี่ยต่อชิ้นไว้ชัดเจน</li>
       <li>เช็กกำไรสุทธิซ้ำทุกครั้งที่แพลตฟอร์มปรับค่าธรรมเนียม</li>
-      <li>ก่อนลดราคาหรือแจกโค้ด ให้คำนวณก่อนเสมอว่าลดแล้วจะยังเหลือกำไรเท่าไหร่</li>
+      <li>ก่อนลดราคาหรือแจกโค้ด ให้คำนวณก่อนเสมอว่าลดแล้วจะยังเหลือกำไรเท่าไหร่ (เช็กได้ที่ <a href="../tools/discount-calculator.html">เครื่องคำนวณส่วนลด</a>)</li>
     </ul>
 
     <div class="cta-box">
-      <h3>เช็กต้นทุนร้านของคุณตอนนี้เลย</h3>
-      <p>ToolNest TH มีครบทั้งเครื่องคำนวณกำไร ตั้งราคาขาย และเช็กส่วนลด ไม่ต้องโหลดแอป</p>
-      <a href="https://toolnest-th.jantimapp82.workers.dev/" class="cta-btn">เข้าใช้งาน ToolNest TH ฟรี →</a>
+      <h3>เช็กกำไรสุทธิจริงของร้านคุณตอนนี้เลย</h3>
+      <p>กรอกยอดขายและต้นทุนทั้งหมดเพื่อดูว่าหลังหักค่าใช้จ่ายแล้วเหลือเงินเท่าไหร่</p>
+      <a href="../tools/profit-calculator.html" class="cta-btn">ไปที่เครื่องคำนวณกำไรสุทธิ →</a>
     </div>
   </main>
 
   <footer>
-    <p>สร้างโดย <a href="https://toolnest-th.jantimapp82.workers.dev/">GoodWeb — รวมเว็บเครื่องมือฟรี</a></p>
+    <p>
+      ToolNest TH · <a href="../index.html">หน้าแรก</a> · <a href="../about.html">เกี่ยวกับเรา</a> · <a href="../contact.html">ติดต่อ</a> · <a href="../privacy-policy.html">ความเป็นส่วนตัว</a>
+    </p>
   </footer>
 
 </body>
