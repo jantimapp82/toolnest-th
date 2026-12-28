@@ -30,8 +30,8 @@
       <p class="lead">คำนวณราคาหลังลดและจำนวนเงินที่ประหยัดได้</p>
       <div class="tool">
         <div class="panel">
-          <div class="field"><label for="dPrice">ราคาเต็ม (บาท)</label><input id="dPrice" data-calc type="number" min="0" value="590"></div>
-          <div class="field"><label for="dPercent">ส่วนลด (%)</label><input id="dPercent" data-calc type="number" min="0" max="100" value="15"></div>
+          <div class="field"><label for="dPrice">ราคาเต็ม (บาท)</label><input id="dPrice" data-calc type="number" min="0" step="any" value="590"></div>
+          <div class="field"><label for="dPercent">ส่วนลด (%)</label><input id="dPercent" data-calc type="number" min="0" max="100" step="any" value="15"></div>
           <div class="result">
             ราคาหลังลด<strong id="discountedPrice">฿0.00</strong>
             <div class="grid">
@@ -40,4 +40,31 @@
             </div>
           </div>
         </div>
-        <aside class="
+        <aside class="panel">
+          <h2>วิธีใช้</h2>
+          <ol>
+            <li>ใส่ราคาเต็มของสินค้า</li>
+            <li>ใส่เปอร์เซ็นต์ส่วนลดที่ต้องการทดสอบ</li>
+            <li>ดูราคาหลังลดและส่วนต่างที่อัปเดตทันที</li>
+          </ol>
+          <p class="note">หากร้านเป็นผู้ออกส่วนลดเอง อย่าลืมนำยอดหลังลดไปเช็กกำไรต่อครับ</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section prose">
+      <h2>เช็กกำไรหลังจัดโปรโมชัน</h2>
+      <p>ลดราคาแล้วจะยังเหลือกำไรพอไหม ลองเช็กต่อได้ที่ <a href="../tools/profit-calculator.html">เครื่องคำนวณกำไร</a> หรืออ่าน <a href="../guides/profit-basics.html">วิธีคิดกำไรจากการขายสินค้าให้รอบด้าน</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      ToolNest TH · Free Tools for Everyday Work &amp; Business<br>
+      <a href="../about.html">เกี่ยวกับเรา</a> · <a href="../contact.html">ติดต่อ</a> · <a href="../privacy-policy.html">ความเป็นส่วนตัว</a>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
