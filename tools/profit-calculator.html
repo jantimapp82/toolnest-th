@@ -81,45 +81,5 @@
   </footer>
 
   <script src="../assets/app.js" defer></script>
-  <script>
-    (function () {
-      const ids = ['salePrice', 'cost', 'pack', 'shipping', 'ads', 'discount', 'fee'];
-      const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
-      const outProfit = document.getElementById('profit');
-      const outNet = document.getElementById('net');
-      const outFee = document.getElementById('feeAmount');
-      const outMargin = document.getElementById('margin');
-      if (!els.salePrice || !outProfit) return;
-
-      const fmt = n => '฿' + (Number.isFinite(n) ? n : 0).toLocaleString('th-TH', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-
-      function calcProfit() {
-        const salePrice = Math.max(0, parseFloat(els.salePrice.value) || 0);
-        const cost = Math.max(0, parseFloat(els.cost.value) || 0);
-        const pack = Math.max(0, parseFloat(els.pack.value) || 0);
-        const shipping = Math.max(0, parseFloat(els.shipping.value) || 0);
-        const ads = Math.max(0, parseFloat(els.ads.value) || 0);
-        const discountPct = Math.min(100, Math.max(0, parseFloat(els.discount.value) || 0));
-        const feePct = Math.min(100, Math.max(0, parseFloat(els.fee.value) || 0));
-
-        const discountedSales = salePrice * (1 - discountPct / 100);
-        const feeAmount = discountedSales * (feePct / 100);
-        const netAfterFee = discountedSales - feeAmount;
-        const profit = netAfterFee - (cost + pack + shipping + ads);
-        const marginPct = discountedSales > 0 ? (profit / discountedSales) * 100 : 0;
-
-        outProfit.textContent = fmt(profit);
-        outNet.textContent = fmt(netAfterFee);
-        outFee.textContent = fmt(feeAmount);
-        outMargin.textContent = marginPct.toFixed(1) + '%';
-      }
-
-      ids.forEach(id => els[id].addEventListener('input', calcProfit));
-      calcProfit();
-    })();
-  </script>
 </body>
 </html>
