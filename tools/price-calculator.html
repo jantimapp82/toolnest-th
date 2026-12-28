@@ -31,39 +31,24 @@
 
       <div class="tool">
         <div class="panel">
-          <div class="field">
-            <label for="pCost">ต้นทุนสินค้า (บาท)</label>
-            <input id="pCost" data-calc type="number" min="0" step="any" value="200">
-          </div>
-          <div class="field">
-            <label for="pPack">ค่าแพ็ก (บาท)</label>
-            <input id="pPack" data-calc type="number" min="0" step="any" value="10">
-          </div>
-          <div class="field">
-            <label for="pShip">ค่าส่งที่ร้านรับผิดชอบ (บาท)</label>
-            <input id="pShip" data-calc type="number" min="0" step="any" value="0">
-          </div>
-          <div class="field">
-            <label for="pAds">ค่าโฆษณาต่อออเดอร์ (บาท)</label>
-            <input id="pAds" data-calc type="number" min="0" step="any" value="0">
-          </div>
-          <div class="field">
-            <label for="pMargin">กำไรสุทธิที่ต้องการ (% ของราคาขาย)</label>
-            <input id="pMargin" data-calc type="number" min="0" max="90" step="any" value="25">
-          </div>
-          <div class="field">
-            <label for="pFee">ค่าธรรมเนียมแพลตฟอร์ม (%)</label>
-            <input id="pFee" data-calc type="number" min="0" max="90" step="any" value="8.5">
-          </div>
+          <div class="field"><label for="pCost">ต้นทุนสินค้า (บาท)</label><input id="pCost" data-calc type="number" min="0" step="any" value="200"></div>
+          <div class="field"><label for="pPack">ค่าแพ็ก (บาท)</label><input id="pPack" data-calc type="number" min="0" step="any" value="10"></div>
+          <div class="field"><label for="pShip">ค่าส่งที่ร้านรับผิดชอบ (บาท)</label><input id="pShip" data-calc type="number" min="0" step="any" value="0"></div>
+          <div class="field"><label for="pAds">ค่าโฆษณาต่อออเดอร์ (บาท)</label><input id="pAds" data-calc type="number" min="0" step="any" value="0"></div>
+          <div class="field"><label for="pFee">ค่าธรรมเนียมแพลตฟอร์ม (%)</label><input id="pFee" data-calc type="number" min="0" max="99" step="any" value="8.5"></div>
+          <div class="field"><label for="pTarget">กำไรเป้าหมาย (% ของราคาขาย)</label><input id="pTarget" data-calc type="number" min="0" max="99" step="any" value="25"></div>
         </div>
 
-        <div class="panel">
+        <aside class="panel">
           <h2>ผลลัพธ์แนะนำ</h2>
-          <p>ราคาขายแนะนำ: <strong id="pPriceOut">฿0.00</strong></p>
-          <p>ต้นทุนรวมต่อชิ้น: <strong id="pTotalCostOut">฿0.00</strong></p>
-          <p>กำไรสุทธิโดยประมาณ: <strong id="pProfitOut">฿0.00</strong></p>
-          <p class="muted">หมายเหตุ: คำนวณแบบ Gross-up เพื่อเผื่อ % ค่าธรรมเนียมและกำไรเป้าหมาย</p>
-        </div>
+          <div class="result">
+            ราคาขายแนะนำ<strong id="suggestedPrice">฿0.00</strong>
+            <div class="grid">
+              <div><span>กำไรโดยประมาณ</span><b id="priceProfit">฿0.00</b></div>
+            </div>
+          </div>
+          <p class="note" id="priceWarning">ผลลัพธ์เป็นค่าประมาณ โปรดตรวจสอบค่าธรรมเนียมจริง</p>
+        </aside>
       </div>
     </section>
   </main>
@@ -76,41 +61,5 @@
   </footer>
 
   <script src="../assets/app.js" defer></script>
-  <script>
-    (function () {
-      const ids = ['pCost', 'pPack', 'pShip', 'pAds', 'pMargin', 'pFee'];
-      const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
-      const outPrice = document.getElementById('pPriceOut');
-      const outCost = document.getElementById('pTotalCostOut');
-      const outProfit = document.getElementById('pProfitOut');
-      if (!els.pCost || !outPrice) return;
-
-      const fmt = n => '฿' + (Number.isFinite(n) ? n : 0).toLocaleString('th-TH', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-
-      function calcPrice() {
-        const cost = Math.max(0, parseFloat(els.pCost.value) || 0);
-        const pack = Math.max(0, parseFloat(els.pPack.value) || 0);
-        const ship = Math.max(0, parseFloat(els.pShip.value) || 0);
-        const ads = Math.max(0, parseFloat(els.pAds.value) || 0);
-        const marginPct = Math.min(95, Math.max(0, parseFloat(els.pMargin.value) || 0)) / 100;
-        const feePct = Math.min(95, Math.max(0, parseFloat(els.pFee.value) || 0)) / 100;
-
-        const baseCost = cost + pack + ship + ads;
-        const denom = 1 - marginPct - feePct;
-        const price = denom > 0.01 ? baseCost / denom : 0;
-        const profit = price > 0 ? price - baseCost - (price * feePct) : 0;
-
-        outCost.textContent = fmt(baseCost);
-        outPrice.textContent = fmt(price);
-        outProfit.textContent = fmt(profit);
-      }
-
-      ids.forEach(id => els[id].addEventListener('input', calcPrice));
-      calcPrice();
-    })();
-  </script>
 </body>
 </html>
