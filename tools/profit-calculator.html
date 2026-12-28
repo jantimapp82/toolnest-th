@@ -30,13 +30,13 @@
       <p class="lead">กรอกตัวเลขเพื่อประเมินกำไรหลังหักค่าใช้จ่าย</p>
       <div class="tool">
         <div class="panel">
-          <div class="field"><label for="salePrice">ราคาขายก่อนส่วนลด (บาท)</label><input id="salePrice" data-calc type="number" min="0" value="500"></div>
-          <div class="field"><label for="cost">ต้นทุนสินค้า (บาท)</label><input id="cost" data-calc type="number" min="0" value="200"></div>
-          <div class="field"><label for="pack">ค่าแพ็กสินค้า (บาท)</label><input id="pack" data-calc type="number" min="0" value="10"></div>
-          <div class="field"><label for="shipping">ค่าส่งที่ร้านออก (บาท)</label><input id="shipping" data-calc type="number" min="0" value="0"></div>
-          <div class="field"><label for="ads">ค่าโฆษณาต่อออเดอร์ (บาท)</label><input id="ads" data-calc type="number" min="0" value="20"></div>
-          <div class="field"><label for="discount">ส่วนลด (%)</label><input id="discount" data-calc type="number" min="0" value="0"></div>
-          <div class="field"><label for="fee">ค่าธรรมเนียมแพลตฟอร์ม (%)</label><input id="fee" data-calc type="number" min="0" value="8.5"></div>
+          <div class="field"><label for="salePrice">ราคาขายก่อนส่วนลด (บาท)</label><input id="salePrice" data-calc type="number" min="0" step="any" value="500"></div>
+          <div class="field"><label for="cost">ต้นทุนสินค้า (บาท)</label><input id="cost" data-calc type="number" min="0" step="any" value="200"></div>
+          <div class="field"><label for="pack">ค่าแพ็กสินค้า (บาท)</label><input id="pack" data-calc type="number" min="0" step="any" value="10"></div>
+          <div class="field"><label for="shipping">ค่าส่งที่ร้านออก (บาท)</label><input id="shipping" data-calc type="number" min="0" step="any" value="0"></div>
+          <div class="field"><label for="ads">ค่าโฆษณาต่อออเดอร์ (บาท)</label><input id="ads" data-calc type="number" min="0" step="any" value="20"></div>
+          <div class="field"><label for="discount">ส่วนลด (%)</label><input id="discount" data-calc type="number" min="0" max="100" step="any" value="0"></div>
+          <div class="field"><label for="fee">ค่าธรรมเนียมแพลตฟอร์ม (%)</label><input id="fee" data-calc type="number" min="0" max="100" step="any" value="8.5"></div>
           <small>ค่าธรรมเนียมเริ่มต้น 8.5% เป็นตัวอย่างเท่านั้น กรุณาปรับตามจริง</small>
           <div class="result">
             กำไรโดยประมาณ<strong id="profit">฿0.00</strong>
@@ -62,3 +62,64 @@
 
     <section class="section prose">
       <h2>สูตรคำนวณ</h2>
+      <ul>
+        <li><strong>ยอดขายหลังส่วนลด:</strong> ราคาขาย × (1 − ส่วนลด% ÷ 100)</li>
+        <li><strong>ค่าธรรมเนียมแพลตฟอร์ม:</strong> ยอดขายหลังส่วนลด × (ค่าธรรมเนียม% ÷ 100)</li>
+        <li><strong>ยอดรับหลังหักค่าธรรมเนียม:</strong> ยอดขายหลังส่วนลด − ค่าธรรมเนียมแพลตฟอร์ม</li>
+        <li><strong>กำไรโดยประมาณ:</strong> ยอดรับหลังหักค่าธรรมเนียม − (ต้นทุนสินค้า + ค่าแพ็ก + ค่าส่ง + ค่าโฆษณา)</li>
+        <li><strong>อัตรากำไร (Margin):</strong> (กำไรโดยประมาณ ÷ ยอดขายหลังส่วนลด) × 100</li>
+      </ul>
+      <p>อ่านคู่มือเพิ่มเติมได้ที่ <a href="../guides/profit-basics.html">วิธีคิดกำไรจากการขายสินค้าให้รอบด้าน</a> และ <a href="../guides/hidden-costs.html">3 ต้นทุนแฝงที่คนขายของออนไลน์มักลืมคิด</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      ToolNest TH · Free Tools for Everyday Work &amp; Business<br>
+      <a href="../about.html">เกี่ยวกับเรา</a> · <a href="../contact.html">ติดต่อ</a> · <a href="../privacy-policy.html">ความเป็นส่วนตัว</a>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js" defer></script>
+  <script>
+    (function () {
+      const ids = ['salePrice', 'cost', 'pack', 'shipping', 'ads', 'discount', 'fee'];
+      const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+      const outProfit = document.getElementById('profit');
+      const outNet = document.getElementById('net');
+      const outFee = document.getElementById('feeAmount');
+      const outMargin = document.getElementById('margin');
+      if (!els.salePrice || !outProfit) return;
+
+      const fmt = n => '฿' + (Number.isFinite(n) ? n : 0).toLocaleString('th-TH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      function calcProfit() {
+        const salePrice = Math.max(0, parseFloat(els.salePrice.value) || 0);
+        const cost = Math.max(0, parseFloat(els.cost.value) || 0);
+        const pack = Math.max(0, parseFloat(els.pack.value) || 0);
+        const shipping = Math.max(0, parseFloat(els.shipping.value) || 0);
+        const ads = Math.max(0, parseFloat(els.ads.value) || 0);
+        const discountPct = Math.min(100, Math.max(0, parseFloat(els.discount.value) || 0));
+        const feePct = Math.min(100, Math.max(0, parseFloat(els.fee.value) || 0));
+
+        const discountedSales = salePrice * (1 - discountPct / 100);
+        const feeAmount = discountedSales * (feePct / 100);
+        const netAfterFee = discountedSales - feeAmount;
+        const profit = netAfterFee - (cost + pack + shipping + ads);
+        const marginPct = discountedSales > 0 ? (profit / discountedSales) * 100 : 0;
+
+        outProfit.textContent = fmt(profit);
+        outNet.textContent = fmt(netAfterFee);
+        outFee.textContent = fmt(feeAmount);
+        outMargin.textContent = marginPct.toFixed(1) + '%';
+      }
+
+      ids.forEach(id => els[id].addEventListener('input', calcProfit));
+      calcProfit();
+    })();
+  </script>
+</body>
+</html>
