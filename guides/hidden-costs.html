@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 ต้นทุนแฝงที่คนขายของออนไลน์มักลืมคิด (วิธีเช็กกำไรสุทธิ) | GoodWeb</title>
+  <meta name="description" content="ขายของออนไลน์แล้วเหมือนได้กำไร แต่สิ้นเดือนเงินไม่พอ? เช็ก 3 ต้นทุนแฝงที่แม่ค้าออนไลน์ชอบลืมบวก พร้อมตัวอย่างการคำนวณจริงและเครื่องมือคำนวณกำไรฟรี" />
+  <style>
+    :root {
+      --primary: #1d4ed8;       /* Royal Blue */
+      --primary-dark: #1e40af;
+      --accent: #0d9488;        /* Teal */
+      --accent-light: #ccfbf1;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 0 16px 48px;
+    }
+
+    header {
+      max-width: 760px;
+      margin: 24px auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .nav-btn {
+      font-size: 0.9rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 32px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      margin: 28px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin: 20px 0 8px;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    ul, ol {
+      margin: 0 0 16px 22px;
+      color: var(--text-muted);
+    }
+
+    li { margin-bottom: 8px; }
+
+    .example-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .example-box h3 {
+      margin-top: 0;
+      color: var(--primary-dark);
+    }
+
+    .example-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .example-table td {
+      padding: 8px 4px;
+      border-bottom: 1px dashed #cbd5e1;
+      color: var(--text);
+    }
+
+    .example-table tr:last-child td {
+      border-bottom: none;
+      font-weight: 700;
+      color: #dc2626;
+      padding-top: 12px;
+    }
+
+    .example-table td:last-child {
+      text-align: right;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 24px;
+      border-radius: 14px;
+      text-align: center;
+      margin: 28px 0;
+    }
+
+    .cta-box h3 {
+      color: #ffffff;
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .cta-box p {
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    footer {
+      max-width: 760px;
+      margin: 24px auto 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    @media (min-width: 640px) {
+      main { padding: 40px 40px; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="https://toolnest-th.jantimapp82.workers.dev/" class="brand">
+      GoodWeb <span>— รวมเว็บเครื่องมือฟรี</span>
+    </a>
+    <a href="https://toolnest-th.jantimapp82.workers.dev/" class="nav-btn">เปิด ToolNest TH</a>
+  </header>
+
+  <main>
+    <span class="tag">คู่มือคำนวณกำไร &amp; ตั้งราคา</span>
+    <h1>ตั้งราคาขายแล้ว "เหมือนได้กำไร" แต่ทำไมสิ้นเดือนเงินไม่พอ? เช็ก 3 ต้นทุนแฝงที่มักลืมคิด</h1>
+
+    <p>
+      ปัญหาคลาสสิกของคนขายของออนไลน์คือ ยอดขายเข้าบัญชีทุกวัน ออเดอร์ก็มีเข้ามาเรื่อย ๆ แต่พอถึงสิ้นเดือนมานั่งรวมยอด กลับรู้สึกว่า <strong>"เงินเหลือไม่เท่ากับที่คิดไว้ตอนตั้งราคา"</strong>
+    </p>
+    <p>
+      สาเหตุส่วนใหญ่ไม่ได้มาจากการขายไม่ดี แต่เกิดจากการคิดกำไรแบบหยาบ ๆ คือเอาแค่ <strong>ราคาขาย ลบ ต้นทุนสินค้า</strong> แล้วลืมหัก <strong>"ต้นทุนแฝง"</strong> 3 อย่างนี้ครับ
+    </p>
+
+    <h2>3 ต้นทุนแฝงที่ดึงกำไรออกไปแบบไม่รู้ตัว</h2>
+
+    <h3>1. ค่าแพ็กเกจจิ้ง &amp; ค่าส่งแฝง</h3>
+    <p>
+      กล่องพัสดุ ซองกันกระแทก บับเบิล เทปกาว ใบปะหน้า ไปจนถึงค่าน้ำมันหรือค่าส่งของออกไปจุดรับพัสดุ แม้จะดูเป็นเงินเล็กน้อยชิ้นละ <strong>5–15 บาท</strong> แต่ถ้าเดือนหนึ่งขายได้ 200 ชิ้น นั่นคือเงินสดที่หายไปถึง 1,000–3,000 บาททันที
+    </p>
+
+    <h3>2. ค่าธรรมเนียม &amp; GP แพลตฟอร์ม</h3>
+    <p>
+      หากขายผ่านแพลตฟอร์มอีคอมเมิร์ซหรือเดลิเวอรี อย่าลืมหักค่าคอมมิชชัน ค่าทำธุรกรรม รวมถึงค่าเข้าร่วมโปรแกรมส่งฟรีหรือโค้ดส่วนลด ซึ่งมักรวมกันอยู่ที่ประมาณ <strong>5%–15%++ ต่อออเดอร์</strong>
+    </p>
+
+    <h3>3. ค่าโฆษณา &amp; ค่าแอด (Cost Per Order)</h3>
+    <p>
+      ถ้าร้านมีการยิงแอดวันละ 100–1,000 บาท ต้องเอาค่าแอดมาหารเฉลี่ยกับจำนวนออเดอร์ที่ <strong>"ขายได้จริง"</strong> ด้วยนะครับ เพราะถึงสินค้าจะบวกกำไรไว้ 50 บาท แต่ถ้าค่าแอดเฉลี่ยต่อชิ้นอยู่ที่ 40 บาท กำไรสุทธิจริงจะเหลือแค่ 10 บาทเท่านั้น
+    </p>
+
+    <div class="cta-box">
+      <h3>ไม่อยากกดเครื่องคิดเลขเองให้สับสน?</h3>
+      <p>ลองกรอกต้นทุนจริงทั้งหมดในเครื่องคำนวณกำไรของ ToolNest TH ใช้ฟรีบนมือถือ รู้ผลใน 10 วินาที</p>
+      <a href="https://toolnest-th.jantimapp82.workers.dev/" class="cta-btn">คำนวณกำไรสุทธิฟรี →</a>
+    </div>
+
+    <h2>ตัวอย่างการคำนวณสมมติ (เห็นภาพชัดใน 1 ตาราง)</h2>
+    <div class="example-box">
+      <h3>สมมติขายสินค้า 1 ชิ้น ในราคา 199 บาท (ต้นทุนของ 100 บาท)</h3>
+      <table class="example-table">
+        <tr>
+          <td>ราคาขาย</td>
+          <td>199 บาท</td>
+        </tr>
+        <tr>
+          <td>หัก ต้นทุนสินค้า</td>
+          <td>-100 บาท</td>
+        </tr>
+        <tr>
+          <td>หัก ค่ากล่อง / ซอง / บับเบิล (เฉลี่ย)</td>
+          <td>-12 บาท</td>
+        </tr>
+        <tr>
+          <td>หัก ค่าธรรมเนียมแพลตฟอร์ม (~10%)</td>
+          <td>-20 บาท</td>
+        </tr>
+        <tr>
+          <td>หัก ค่าแอดเฉลี่ยต่อออเดอร์</td>
+          <td>-45 บาท</td>
+        </tr>
+        <tr>
+          <td>กำไรสุทธิที่เหลือจริง (ไม่ใช่ 99 บาท!)</td>
+          <td>เหลือ 22 บาท</td>
+        </tr>
+      </table>
+    </div>
+
+    <h2>เช็กลิสต์ก่อนตั้งราคาหรือจัดโปรรอบหน้า</h2>
+    <ul>
+      <li>จดต้นทุนแฝงทุกอย่างเป็นตัวเลขเฉลี่ยต่อชิ้นไว้ชัดเจน</li>
+      <li>เช็กกำไรสุทธิซ้ำทุกครั้งที่แพลตฟอร์มปรับค่าธรรมเนียม</li>
+      <li>ก่อนลดราคาหรือแจกโค้ด ให้คำนวณก่อนเสมอว่าลดแล้วจะยังเหลือกำไรเท่าไหร่</li>
+    </ul>
+
+    <div class="cta-box">
+      <h3>เช็กต้นทุนร้านของคุณตอนนี้เลย</h3>
+      <p>ToolNest TH มีครบทั้งเครื่องคำนวณกำไร ตั้งราคาขาย และเช็กส่วนลด ไม่ต้องโหลดแอป</p>
+      <a href="https://toolnest-th.jantimapp82.workers.dev/" class="cta-btn">เข้าใช้งาน ToolNest TH ฟรี →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>สร้างโดย <a href="https://toolnest-th.jantimapp82.workers.dev/">GoodWeb — รวมเว็บเครื่องมือฟรี</a></p>
+  </footer>
+
+</body>
+</html>
