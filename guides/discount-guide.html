@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>จัดโปรโมชันลดราคายังไงไม่ให้เข้าเนื้อ (คิด % vs ลดเป็นบาท) | ToolNest TH</title>
+  <meta name="description" content="สอนคำนวณส่วนลดโปรโมชันร้านค้าออนไลน์ให้ไม่ขาดทุน เปรียบเทียบลดเป็น % กับลดเป็นบาท พร้อมสูตรเช็กกำไรหลังหักส่วนลดและค่าธรรมเนียม">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://toolnest-th.jantimapp82.workers.dev/guides/discount-guide.html">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "จัดโปรโมชันลดราคายังไงไม่ให้เข้าเนื้อ (คิด % vs ลดเป็นบาท)",
+    "description": "สอนคำนวณส่วนลดโปรโมชันร้านค้าออนไลน์ให้ไม่ขาดทุน เปรียบเทียบลดเป็น % กับลดเป็นบาท พร้อมสูตรเช็กกำไรหลังหักส่วนลดและค่าธรรมเนียม",
+    "inLanguage": "th",
+    "mainEntityOfPage": "https://toolnest-th.jantimapp82.workers.dev/guides/discount-guide.html",
+    "author": {
+      "@type": "Organization",
+      "name": "ToolNest TH"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ToolNest TH"
+    },
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29"
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="../index.html">ToolNest <span>TH</span></a>
+      <nav>
+        <a href="../index.html">หน้าแรก</a>
+        <a href="../tools/profit-calculator.html">คำนวณกำไร</a>
+        <a href="../tools/price-calculator.html">ตั้งราคา</a>
+        <a href="../tools/discount-calculator.html">ส่วนลด</a>
+        <a href="../guides/index.html">บทความ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumb"><a href="../index.html">หน้าแรก</a> / <a href="index.html">บทความ</a> / จัดโปรโมชันลดราคาไม่ให้เข้าเนื้อ</div>
+
+    <article class="section prose">
+      <h1>จัดโปรโมชันลดราคายังไงไม่ให้เข้าเนื้อ (คิด % vs ลดเป็นบาท)</h1>
+      <p class="lead">ลดราคา 10% อาจดูนิดเดียว แต่ถ้ากำไรตั้งต้นบางอยู่แล้ว ส่วนลดก้อนนี้สามารถกินกำไรสุทธิไปได้เกินครึ่ง</p>
+
+      <h2>ทำไม “ลดเป็น %” กับ “ลดเป็นบาท” ถึงกระทบกำไรต่างกัน?</h2>
+      <ul>
+        <li><strong>ลดเป็น % (เช่น ลด 15%):</strong> ยิ่งสินค้าชิ้นใหญ่หรือราคาสูง ส่วนลดยิ่งบาน และถ้ามีโค้ดซ้อนหรือค่าธรรมเนียมคิดจากยอดหลังหักไม่ชัด อาจคำนวณพลาดง่าย</li>
+        <li><strong>ลดเป็นบาท (เช่น ลด 50 บาท):</strong> คุมเพดานส่วนลดได้ง่ายกว่า เหมาะกับสินค้าหลายราคาหรือแคมเปญกำหนดขั้นต่ำ เช่น ซื้อครบ 500 ลด 50 บาท</li>
+      </ul>
+
+      <h2>สูตรเช็กราคาขายสุทธิและจุดคุ้มทุนหลังลดราคา</h2>
+      <ul>
+        <li><strong>ราคาหลังลด</strong> = ราคาตั้งขาย − ส่วนลด (หรือ ราคาตั้งขาย × (1 − ส่วนลด%))</li>
+        <li><strong>กำไรหลังลด</strong> = ราคาหลังลด − ค่าธรรมเนียม/ค่าแอดที่เกี่ยวข้อง − ต้นทุนรวมต่อออเดอร์</li>
+      </ul>
+
+      <h2>ตัวอย่างคำนวณจริง</h2>
+      <p>สมมติตั้งราคาขายไว้ <strong>399 บาท</strong> ต้นทุนรวม (สินค้า + ค่าแพ็ก + ค่าแอดเฉลี่ย) <strong>240 บาท</strong>:</p>
+      <ul>
+        <li><strong>ลด 15% (ประหยัด ~60 บาท):</strong> เหลือราคาขาย ~339 บาท หากหักค่าธรรมเนียมและต้นทุนรวมแล้ว เหลือกำไรจริงน้อยลงมาก ต้องเช็กทุกครั้งว่ายังสูงกว่าจุดคุ้มทุน</li>
+        <li><strong>ตั้งขั้นต่ำลด 40 บาท (เมื่อซื้อครบ 399 บาท):</strong> เหลือราคาขาย 359 บาท คุมงบส่วนลดชัดกว่าและเหลือกันชนกำไรได้ดีกว่า</li>
+      </ul>
+
+      <h2>กดเช็กตัวเลขโปรโมชันของร้านคุณทันที</h2>
+      <p>ลองกรอกราคาตั้งและส่วนลดที่ <a href="../tools/discount-calculator.html"><strong>เครื่องคำนวณส่วนลด (Discount Calculator)</strong></a> จากนั้นนำราคาสุทธิไปตรวจกำไรจริงต่อที่ <a href="../tools/profit-calculator.html">เครื่องคำนวณกำไร</a></p>
+
+      <h2>อ่านคู่มือที่เกี่ยวข้อง</h2>
+      <ul>
+        <li><a href="pricing-guide.html">วิธีตั้งราคาขายของออนไลน์ไม่ให้ขาดทุน</a> (เผื่อกันชนทำโปรตั้งแต่แรก)</li>
+        <li><a href="hidden-costs.html">3 ต้นทุนแฝงที่คนขายของออนไลน์มักลืมคิด</a></li>
+        <li><a href="profit-basics.html">วิธีคิดกำไรจากการขายสินค้า</a></li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      ToolNest TH · Free Tools for Everyday Work &amp; Business<br>
+      <a href="../about.html">เกี่ยวกับเรา</a> · <a href="../contact.html">ติดต่อ</a> · <a href="../privacy-policy.html">ความเป็นส่วนตัว</a>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
